@@ -238,6 +238,55 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
 .v.cur { background: rgba(246,207,122,.65); box-shadow: 0 0 0 3px rgba(246,207,122,.65); }
 .reading .hint { font: 400 12px var(--font-label); color: var(--ink-soft); margin-top: 10px; }
 .msg { font: 600 13px var(--font-label); color: #7a2a14; background: #f3dcc0; border-radius: 6px; padding: 10px 12px; }
+.cabpart { display: grid; gap: 18px; }
+.bandswitch { margin-left: auto; }
+.bandswitch .key { padding: 11px 16px 9px; font-size: 12px; }
+
+/* ---------- Sermons band ---------- */
+.sdial { padding: 20px 22px 18px; display: grid; gap: 14px; }
+.s-label { display: block; font-family: var(--font-brand); font-size: clamp(22px, 3.4vw, 32px); line-height: 1.1; color: var(--ink); margin-bottom: 12px; text-wrap: balance; }
+.s-row { position: relative; }
+.sdial input[type="search"] {
+  width: 100%; font: 400 20px var(--font-text); color: var(--ink); background: rgba(255,250,235,.85);
+  border: 2px solid rgba(42,28,18,.45); border-radius: 10px; padding: 12px 44px 10px 16px;
+  box-shadow: inset 0 2px 4px rgba(90,50,10,.25);
+}
+.sdial input[type="search"]::placeholder { color: #8a6a3e; }
+.sdial input[type="search"]:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(42,28,18,.2); }
+.sdial input[type="search"]::-webkit-search-cancel-button { display: none; }
+.s-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(42,28,18,.12); color: var(--ink); cursor: pointer; }
+.topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic { font: 700 11px var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: rgba(255,255,255,.35); border: 1px solid rgba(42,28,18,.35); border-radius: 999px; padding: 7px 11px 5px; cursor: pointer; }
+.topic:hover { background: rgba(255,255,255,.6); }
+.topic[aria-pressed="true"] { background: var(--ink); color: var(--glass); border-color: var(--ink); }
+.s-trad { display: grid; gap: 10px; justify-items: start; }
+.s-trad .keys { width: auto; }
+
+.sermons { display: grid; gap: 22px; }
+.s-hint { font: 400 20px/1.45 var(--font-text); color: var(--ivory); max-width: 70ch; }
+.s-hint b { color: var(--brass-light); font-weight: 600; }
+.sa-card { background: var(--paper); color: var(--ink); border-radius: 10px; padding: 20px 22px; box-shadow: 0 14px 30px rgba(0,0,0,.4); display: grid; gap: 12px; }
+.sa-card h2 { font-family: var(--font-text); font-weight: 600; font-size: 24px; margin: 0; }
+.sa-card p { margin: 0; font: 400 16px/1.5 var(--font-text); color: var(--ink-soft); max-width: 70ch; }
+.sa-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.sa-links a { font: 700 12px var(--font-label); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--ink); background: linear-gradient(180deg, #fbf5e4, #ddd0ab); border-radius: 6px; padding: 11px 13px 9px; box-shadow: 0 3px 0 #9d8f6c; }
+.sa-links a:hover { background: linear-gradient(180deg, #fff9ea, #e6dab8); }
+.sa-links a::after { content: " ↗"; }
+.pgroup h2 { font-family: var(--font-brand); font-weight: 400; font-size: 24px; color: var(--brass-light); margin: 0 0 12px; letter-spacing: .02em; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.pcard { background: linear-gradient(180deg, #2a1b12, #1f140d); border: 1px solid #4a3220; border-radius: 12px; padding: 16px; display: grid; gap: 10px; grid-template-rows: auto auto 1fr auto; }
+.pcard h3 { margin: 0; font: 600 22px/1.15 var(--font-text); color: var(--ivory); }
+.pcard p { margin: 0; font: 400 15px/1.45 var(--font-text); color: #cdb995; }
+.ptags { display: flex; gap: 6px; flex-wrap: wrap; }
+.ptag { font: 700 10px var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: #d9c08a; border: 1px solid #5b4029; border-radius: 999px; padding: 4px 8px 2px; }
+.plinks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.plinks a { flex: 1 1 auto; text-align: center; font: 700 12px var(--font-label); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-radius: 999px; padding: 11px 12px 9px; }
+.plinks a.yt { color: var(--bakelite); background: linear-gradient(180deg, var(--brass-light), var(--brass)); box-shadow: 0 3px 0 #7a5a24; }
+.plinks a.site { color: var(--ivory); border: 1px solid #6e4f1c; }
+.plinks a:hover { filter: brightness(1.08); }
+.s-foot { margin: 0; }
+@media (max-width: 860px) { .bandswitch { margin-left: 0; order: 3; } }
+
 [hidden] { display: none !important; }
 
 @media (max-width: 860px) {
@@ -268,10 +317,15 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
 <div class="wrap">
   <section class="cabinet off" id="cabinet" aria-label="Radio">
     <div class="brandrow">
-      <h1 class="brand">The Wireless Word<small>Scripture, read aloud, all day long</small></h1>
+      <h1 class="brand">The Wireless Word<small id="brandSub">Scripture, read aloud, all day long</small></h1>
+      <div class="keys bandswitch" role="group" aria-label="Band">
+        <button class="key" data-band="scripture">Scripture</button>
+        <button class="key" data-band="sermons">Sermons</button>
+      </div>
       <div class="valve"><i aria-hidden="true"></i><span id="onair">Standing by</span></div>
     </div>
 
+    <div class="cabpart" id="bibleCab">
     <div class="dial">
       <div class="nowplaying">
         <div>
@@ -342,9 +396,27 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
       </div>
       <label class="check" for="announce"><input type="checkbox" id="announce" checked> Announce each chapter</label>
     </div>
+    </div>
+
+    <div class="cabpart" id="sermonCab" hidden>
+      <div class="dial sdial">
+        <form id="sForm" role="search">
+          <label class="s-label" for="sQ">What would you like to hear preached on?</label>
+          <div class="s-row">
+            <input type="search" id="sQ" placeholder="A subject or passage, e.g. forgiveness or Romans 8" autocomplete="off">
+            <button class="s-clear" type="button" id="sClear" aria-label="Clear subject" hidden>✕</button>
+          </div>
+        </form>
+        <div class="topics" id="topics" aria-label="Popular subjects"></div>
+      </div>
+      <div class="s-trad">
+        <span class="keylabel">Tradition</span>
+        <div class="keys" role="group" aria-label="Tradition" id="tradKeys"></div>
+      </div>
+    </div>
   </section>
 
-  <div class="lower">
+  <div class="lower" id="bibleLower">
     <section class="panel" aria-labelledby="tunedName">
       <p class="tuned-label">Tuned to</p>
       <p class="tuned-name" id="tunedName">Whole Bible</p>
@@ -366,6 +438,13 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
       <p class="hint">Tap any verse to start reading from there.</p>
     </article>
   </div>
+
+  <section class="sermons" id="sermonLower" hidden aria-label="Sermon results">
+    <div class="s-hint" id="sHint"></div>
+    <div class="sa-card" id="saCard"></div>
+    <div id="preacherGroups"></div>
+    <p class="note s-foot">Each button opens in a new tab, where the sermon plays. Sermons are in English. SermonAudio’s filter works by church denomination; the preachers are hand-picked and grouped by their main tradition.</p>
+  </section>
 </div>
 
 <div class="sheet-back" id="sheetBack" hidden>
@@ -964,13 +1043,145 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
     });
     $('announce').addEventListener('change', (e) => { S.announce = e.target.checked; save(); });
     document.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && $('sheetBack').hidden && !e.target.closest('button, input, select, [role="slider"]')) { e.preventDefault(); S.playing ? stop() : play(); }
+      if (e.code === 'Space' && $('sheetBack').hidden && SS.band === 'scripture' && !e.target.closest('button, input, select, [role="slider"]')) { e.preventDefault(); S.playing ? stop() : play(); }
     });
     window.addEventListener('pagehide', () => { if (synth) synth.cancel(); });
   }
 
+  // ---------- sermons band ----------
+  const SKEY = 'wirelessWord.sermons.v1';
+  const TRADS = [
+    { id: 'all', label: 'All' },
+    { id: 'reformed', label: 'Presbyterian & Reformed' },
+    { id: 'baptist', label: 'Baptist' },
+    { id: 'pentecostal', label: 'Pentecostal & Charismatic' },
+    { id: 'evangelical', label: 'Evangelical' },
+  ];
+  // SermonAudio church groups (their own denomination labels), per tradition
+  const SA_GROUPS = {
+    reformed: ['Presbyterian', 'PCA', 'OPC', 'Free Presbyterian', 'Free Church of Scotland', 'Reformed Presbyterian', 'Reformed'],
+    baptist: ['Baptist', 'Reformed Baptist', 'Grace Baptist', 'Strict Baptist', 'Southern Baptist', 'Independent Baptist'],
+    pentecostal: [],
+    evangelical: ['Evangelical', 'Evangelical Free', 'Non Denominational', 'Independent'],
+  };
+  const PREACHERS = [
+    { t: 'reformed', name: 'R. C. Sproul', where: 'US', about: 'Founder of Ligonier Ministries. Clear, teaching-style preaching on God’s holiness and the great doctrines.', site: 'ligonier.org', siteName: 'Ligonier' },
+    { t: 'reformed', name: 'Sinclair Ferguson', where: 'UK', about: 'Scottish pastor and theologian, warm and pastoral. Many of his talks are hosted by Ligonier.', site: 'ligonier.org', siteName: 'Ligonier', nameOnSite: true },
+    { t: 'reformed', name: 'Tim Keller', where: 'US', about: 'Founding pastor of Redeemer Presbyterian Church, New York. Thoughtful sermons for sceptics and believers alike.', site: 'gospelinlife.com', siteName: 'Gospel in Life' },
+    { t: 'reformed', name: 'Martyn Lloyd-Jones', where: 'UK', about: 'Minister of Westminster Chapel, London. Long, searching expositions, especially of Romans and Ephesians.', site: 'mljtrust.org', siteName: 'MLJ Trust' },
+    { t: 'reformed', name: 'James Montgomery Boice', where: 'US', about: 'Long-time pastor of Tenth Presbyterian Church, Philadelphia. Book-by-book Bible exposition.', site: 'tenth.org', siteName: 'Tenth Presbyterian' },
+    { t: 'reformed', name: 'Ligon Duncan', where: 'US', about: 'Presbyterian pastor and chancellor of Reformed Theological Seminary.' },
+    { t: 'baptist', name: 'C. H. Spurgeon', where: 'UK', about: 'The “Prince of Preachers” at the Metropolitan Tabernacle, London, in the 1800s. Recordings are modern readings of his sermons.', site: 'spurgeon.org', siteName: 'Spurgeon Center' },
+    { t: 'baptist', name: 'John Piper', where: 'US', about: 'Former pastor of Bethlehem Baptist Church, Minneapolis, and founder of Desiring God.', site: 'desiringgod.org', siteName: 'Desiring God' },
+    { t: 'baptist', name: 'Peter Masters', where: 'UK', about: 'Long-serving minister of the Metropolitan Tabernacle, London, Spurgeon’s old church.', site: 'metropolitantabernacle.org', siteName: 'Met Tab' },
+    { t: 'baptist', name: 'Adrian Rogers', where: 'US', about: 'Pastor of Bellevue Baptist Church, Memphis. Memorable, plain-spoken preaching. Love Worth Finding ministry.', site: 'lwf.org', siteName: 'Love Worth Finding' },
+    { t: 'baptist', name: 'Charles Stanley', where: 'US', about: 'Pastor of First Baptist Atlanta and founder of In Touch Ministries.', site: 'intouch.org', siteName: 'In Touch' },
+    { t: 'baptist', name: 'Mark Dever', where: 'US', about: 'Pastor of Capitol Hill Baptist Church, Washington DC, and founder of 9Marks.', site: 'capitolhillbaptist.org', siteName: 'Capitol Hill Baptist' },
+    { t: 'baptist', name: 'David Jeremiah', where: 'US', about: 'Pastor of Shadow Mountain Community Church and founder of Turning Point.', site: 'davidjeremiah.org', siteName: 'Turning Point' },
+    { t: 'pentecostal', name: 'David Wilkerson', where: 'US', about: 'Founder of Teen Challenge and Times Square Church, New York. Searching calls to holiness and prayer.', site: 'worldchallenge.org', siteName: 'World Challenge' },
+    { t: 'pentecostal', name: 'Jack Hayford', where: 'US', about: 'Pastor of The Church On The Way and a leader in the Foursquare Church. Known for teaching on worship.', site: 'jackhayford.org', siteName: 'Jack Hayford' },
+    { t: 'pentecostal', name: 'Derek Prince', where: 'UK', about: 'British Bible teacher, Cambridge-trained. Systematic teaching on faith, prayer and the Holy Spirit.', site: 'derekprince.org', siteName: 'Derek Prince Ministries' },
+    { t: 'pentecostal', name: 'David Pawson', where: 'UK', about: 'British Bible teacher. Famous for his “Unlocking the Bible” overviews of every book.', site: 'davidpawson.org', siteName: 'David Pawson' },
+    { t: 'pentecostal', name: 'Terry Virgo', where: 'UK', about: 'Founder of the Newfrontiers family of churches. Grace-filled preaching on the Spirit and the church.', site: 'terryvirgo.org', siteName: 'Terry Virgo' },
+    { t: 'pentecostal', name: 'R. T. Kendall', where: 'UK', about: 'Minister of Westminster Chapel, London, for 25 years. Reformed and charismatic, known for “Total Forgiveness”.', site: 'rtkendallministries.com', siteName: 'RT Kendall' },
+    { t: 'evangelical', name: 'Alistair Begg', where: 'UK & US', about: 'Scottish-born pastor of Parkside Church, Ohio. Truth For Life. Warm, clear verse-by-verse preaching.', site: 'truthforlife.org', siteName: 'Truth For Life' },
+    { t: 'evangelical', name: 'John MacArthur', where: 'US', about: 'Pastor of Grace Community Church, California. Grace to You. Verse-by-verse through the whole New Testament.', site: 'gty.org', siteName: 'Grace to You' },
+    { t: 'evangelical', name: 'Chuck Swindoll', where: 'US', about: 'Founder of Insight for Living. Practical, story-rich preaching.', site: 'insight.org', siteName: 'Insight for Living' },
+    { t: 'evangelical', name: 'Colin S. Smith', where: 'UK & US', about: 'British-born pastor of The Orchard, Illinois. Unlocking the Bible.', site: 'unlockingthebible.org', siteName: 'Unlocking the Bible' },
+    { t: 'evangelical', name: 'J. Vernon McGee', where: 'US', about: 'Thru the Bible: a five-year journey through every book of the Bible.', site: 'ttb.org', siteName: 'Thru the Bible' },
+    { t: 'evangelical', name: 'Billy Graham', where: 'US', about: 'Evangelist who preached the gospel to millions worldwide.', site: 'billygraham.org', siteName: 'Billy Graham' },
+  ];
+  const TOPICS = ['Prayer', 'Grace', 'Forgiveness', 'Suffering', 'Assurance', 'The Holy Spirit', 'The Cross', 'Anxiety', 'Marriage', 'Faith', 'Repentance', 'Heaven'];
+  const SS = { band: 'scripture', q: '', trad: 'all' };
+
+  const enc = encodeURIComponent;
+  const saUrl = (q, group) => `https://legacy.sermonaudio.com/sermons.asp?keyword=${enc(q)}${group ? `&group=${enc(group)}` : ''}`;
+  const ytUrl = (p, q) => `https://www.youtube.com/results?search_query=${enc(`${p.name} sermon ${q}`.trim())}`;
+  const siteUrl = (p, q) => `https://www.google.com/search?q=${enc(`site:${p.site} ${p.nameOnSite ? `"${p.name}" ` : ''}${q || 'sermon'}`.trim())}`;
+  const linkAttrs = 'target="_blank" rel="noopener noreferrer"';
+
+  function saveSermons() { try { localStorage.setItem(SKEY, JSON.stringify(SS)); } catch (e) { /* storage unavailable */ } }
+
+  function renderSermons() {
+    const q = SS.q.trim();
+    $('sClear').hidden = !q;
+    document.querySelectorAll('.topic').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic.toLowerCase() === q.toLowerCase())));
+    document.querySelectorAll('[data-trad]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trad === SS.trad)));
+    const tradLabel = TRADS.find((t) => t.id === SS.trad).label;
+    $('sHint').innerHTML = q
+      ? `Sermons on <b>${escHtml(q)}</b>${SS.trad === 'all' ? '' : ` from <b>${escHtml(tradLabel)}</b> preachers`}. Pick where to listen.`
+      : 'Type a subject above, or tap one of the suggestions. You can also browse any preacher below without one.';
+
+    // SermonAudio archive
+    const groups = SS.trad === 'all' ? [].concat(SA_GROUPS.reformed.slice(0, 3), SA_GROUPS.baptist.slice(0, 2), SA_GROUPS.evangelical.slice(0, 1)) : SA_GROUPS[SS.trad];
+    let sa = `<h2>SermonAudio archive</h2>`;
+    if (!groups.length) {
+      sa += `<p>SermonAudio has very few Pentecostal or charismatic churches, so there’s no filter for them. Try the preachers below, or search the whole archive.</p>`;
+    } else {
+      sa += `<p>Over 3 million free sermons from churches around the world. Each button searches${q ? ` for “${escHtml(q)}”` : ''} among churches of that denomination.</p>`;
+    }
+    sa += `<div class="sa-links">${groups.map((g) => `<a ${linkAttrs} href="${saUrl(q, g)}">${escHtml(g)}</a>`).join('')}<a ${linkAttrs} href="${saUrl(q, '')}">Every church</a></div>`;
+    $('saCard').innerHTML = sa;
+
+    // Preachers
+    const order = SS.trad === 'all' ? TRADS.slice(1) : TRADS.filter((t) => t.id === SS.trad);
+    $('preacherGroups').innerHTML = order.map((t) => {
+      const ps = PREACHERS.filter((p) => p.t === t.id);
+      return `<div class="pgroup"><h2>${escHtml(t.label)}</h2><div class="pgrid">${ps.map((p) => `
+        <article class="pcard">
+          <h3>${escHtml(p.name)}</h3>
+          <div class="ptags"><span class="ptag">${escHtml(p.where)}</span></div>
+          <p>${escHtml(p.about)}</p>
+          <div class="plinks">
+            <a class="yt" ${linkAttrs} href="${ytUrl(p, q)}" aria-label="${escHtml(p.name)} on YouTube${q ? `, ${escHtml(q)}` : ''}">▶ YouTube</a>
+            ${p.site ? `<a class="site" ${linkAttrs} href="${siteUrl(p, q)}" aria-label="Search ${escHtml(p.siteName)}${q ? ` for ${escHtml(q)}` : ''}">${escHtml(p.siteName)}</a>` : ''}
+          </div>
+        </article>`).join('')}</div></div>`;
+    }).join('');
+  }
+
+  function setBand(band) {
+    SS.band = band;
+    const serm = band === 'sermons';
+    if (serm && S.playing) stop();
+    $('bibleCab').hidden = serm; $('bibleLower').hidden = serm;
+    $('sermonCab').hidden = !serm; $('sermonLower').hidden = !serm;
+    document.querySelectorAll('[data-band]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.band === band)));
+    $('brandSub').textContent = serm ? 'Sermons from preachers you trust' : 'Scripture, read aloud, all day long';
+    $('onair').textContent = serm ? 'Sermon finder' : (S.playing ? 'On air' : 'Standing by');
+    if (serm) renderSermons();
+    saveSermons();
+  }
+
+  function initSermons() {
+    try { Object.assign(SS, JSON.parse(localStorage.getItem(SKEY) || '{}')); } catch (e) { /* ignore */ }
+    if (!TRADS.some((t) => t.id === SS.trad)) SS.trad = 'all';
+    $('sQ').value = SS.q || '';
+    $('topics').innerHTML = TOPICS.map((t) => `<button type="button" class="topic" data-topic="${escHtml(t)}">${escHtml(t)}</button>`).join('');
+    $('tradKeys').innerHTML = TRADS.map((t) => `<button class="key" data-trad="${t.id}">${escHtml(t.label)}</button>`).join('');
+    document.querySelectorAll('[data-band]').forEach((b) => b.addEventListener('click', () => setBand(b.dataset.band)));
+    let typing;
+    $('sQ').addEventListener('input', (e) => { SS.q = e.target.value; clearTimeout(typing); typing = setTimeout(() => { renderSermons(); saveSermons(); }, 150); });
+    $('sForm').addEventListener('submit', (e) => {
+      e.preventDefault(); SS.q = $('sQ').value; renderSermons(); saveSermons();
+      $('sermonLower').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+    $('sClear').addEventListener('click', () => { SS.q = ''; $('sQ').value = ''; renderSermons(); saveSermons(); $('sQ').focus(); });
+    $('topics').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-topic]'); if (!b) return;
+      SS.q = SS.q.trim().toLowerCase() === b.dataset.topic.toLowerCase() ? '' : b.dataset.topic;
+      $('sQ').value = SS.q; renderSermons(); saveSermons();
+    });
+    $('tradKeys').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-trad]'); if (!b) return;
+      SS.trad = b.dataset.trad; renderSermons(); saveSermons();
+    });
+    setBand(SS.band === 'sermons' ? 'sermons' : 'scripture');
+  }
+
   // ---------- start ----------
   async function init() {
+    initSermons();
     try {
       const d = window.__EMBED ? window.__EMBED.info : await (await fetch('books.json')).json();
       BOOKS = d.books; CHRONO = d.chrono;
