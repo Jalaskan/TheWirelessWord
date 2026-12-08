@@ -691,10 +691,72 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
     const n = S.queue[S.qi + 1];
     if (n) loadBook(S.tr, n[0]).catch(() => {});
   }
+  // ---------- iPhone: silent switch + lock screen ----------
+  // iOS mutes page speech when the ring/silent switch is on. Declaring a "playback" audio session,
+  // and keeping a silent audio track running, makes the page count as media playback instead,
+  // which also gives it lock-screen controls through the Media Session API.
+  let keepAlive = null;
+  function silentWavUrl() {
+    const rate = 8000, n = rate; // one second of silence
+    const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    const w = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    w(36, 'data'); v.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  function startAudioSession() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* not supported */ }
+    try {
+      if (!keepAlive) {
+        keepAlive = new Audio(silentWavUrl());
+        keepAlive.loop = true;
+        keepAlive.setAttribute('playsinline', '');
+      }
+      const p = keepAlive.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* audio unavailable */ }
+    updateMediaSession();
+  }
+  function stopAudioSession() {
+    try { if (keepAlive) keepAlive.pause(); } catch (e) { /* ignore */ }
+    updateMediaSession();
+  }
+  function updateMediaSession() {
+    if (!('mediaSession' in navigator)) return;
+    const item = S.queue[S.qi];
+    try {
+      if (item && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: chapLabel(item[0], item[1]),
+          artist: TR_NAMES[S.tr],
+          album: `The Wireless Word · ${stationName()}`,
+        });
+      }
+      navigator.mediaSession.playbackState = S.playing ? 'playing' : 'paused';
+    } catch (e) { /* ignore */ }
+  }
+  function wireMediaSession() {
+    if (!('mediaSession' in navigator)) return;
+    const set = (a, fn) => { try { navigator.mediaSession.setActionHandler(a, fn); } catch (e) { /* unsupported action */ } };
+    set('play', () => { if (!S.playing) play(); });
+    set('pause', () => { if (S.playing) stop(); });
+    set('stop', () => stop());
+    set('nexttrack', () => jump(S.qi + 1, 0));
+    set('previoustrack', () => jump(S.qi - 1, 0));
+  }
+  // If iOS paused the voice while the phone was locked, carry on from the same verse on return.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !S.playing || !synth) return;
+    setTimeout(() => { if (S.playing && !synth.speaking && !synth.pending) speakFrom(); }, 700);
+  });
+
   function play() {
     if (!S.queue.length) return;
     hideMsg();
     S.playing = true;
+    startAudioSession();
     if (S.sleep !== '0' && S.sleep !== 'chapter') S.sleepAt = Date.now() + Number(S.sleep) * 60000;
     renderPower();
     speakFrom();
@@ -702,6 +764,7 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
   function stop() {
     S.playing = false; S.gen++;
     if (synth) synth.cancel();
+    stopAudioSession();
     renderPower();
   }
   function sleepNow() {
@@ -744,6 +807,7 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
     const dated = fmtYear(dateOf(bi, ch));
     $('npMeta').textContent = `${authorLabel(authorOf(bi, ch))} · written ${dated}${S.dating === 'schol' ? ' (scholarly)' : ''}`;
     $('npPos').textContent = `Chapter ${fmtN(S.qi + 1)} of ${fmtN(n)}`;
+    updateMediaSession();
     const pct = n > 1 ? (S.qi / (n - 1)) * 100 : 0;
     $('needle').style.left = `${pct}%`;
     const band = $('band');
@@ -1182,6 +1246,7 @@ input[type="range"] { accent-color: var(--brass); width: 140px; }
   // ---------- start ----------
   async function init() {
     initSermons();
+    wireMediaSession();
     try {
       const d = window.__EMBED ? window.__EMBED.info : await (await fetch('books.json')).json();
       BOOKS = d.books; CHRONO = d.chrono;
